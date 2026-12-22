@@ -1,104 +1,101 @@
 # CR4FTED OS Architecture
 
-This document records the current intended architecture. It will evolve as components are prototyped and tested.
+## 1. Design principles
 
-## High-level structure
+CR4FTED OS should be modular, maintainable, and predictable.
 
-CR4FTED OS is intended to be a Debian-based distribution with a curated desktop environment and its own integration, configuration, and release tooling.
+The desktop should feel like one integrated environment, while its underlying components remain independently testable.
 
-The project should avoid forking large upstream projects when configuration, packaging, and integration are sufficient.
+Core functionality must not depend on optional experimental features.
 
-## Layers
+## 2. System foundation
 
-### 1. Distribution and base system
+The current proposal is Debian Stable.
 
-Responsibilities:
+Debian provides the foundation for package management, system services, security updates, and hardware support. The exact release and package sources must be validated against the desktop requirements.
 
-- Base operating system and package sources.
-- Kernel, firmware, drivers, and system utilities.
-- User and group setup.
-- Boot and service configuration.
-- Security updates and system maintenance.
+The ISO is planned to use Debian Live Build.
 
-The initial direction is Debian Stable. The exact release, backports policy, and any additional repository must be validated against the desktop's requirements.
+## 3. Desktop stack
 
-### 2. Desktop platform
+### Compositor — Hyprland
 
-Initial components under consideration:
+Responsible for Wayland compositing, windows, workspaces, display layout, and window-management behavior.
 
-- Hyprland for Wayland compositing and window management.
-- SDDM or another validated display manager.
-- PipeWire and WirePlumber for audio.
-- NetworkManager for network connections.
-- Supporting portals, notification infrastructure, and session utilities.
+### Desktop shell — Quickshell
 
-Keep these services independently usable; the custom shell should not become responsible for core operating-system functions.
+Responsible for the visual desktop interface:
 
-### 3. CR4FTED shell
-
-The shell is planned around Quickshell and QML.
-
-Potential modules:
-
-- Panel and workspace indicators.
+- Panel and system tray.
 - Application launcher.
-- Notifications and on-screen display.
-- Control center.
-- Lock screen and session controls.
-- Desktop widgets.
+- Notifications interface.
+- Quick settings and control center.
+- Desktop widgets and other shell surfaces.
 
-Modules should be separable where practical and communicate through documented interfaces.
+### Settings application
 
-### 4. Settings application
+A dedicated graphical application for normal system configuration.
 
-The settings application should expose common controls through a graphical interface while allowing advanced configuration when needed.
+Settings should be organized into understandable sections, including:
 
-It should use appropriate system interfaces and services instead of directly rewriting unrelated configuration files. Examples include NetworkManager for networking and PipeWire tooling for audio.
+- Appearance
+- Display
+- Sound
+- Network
+- Input and shortcuts
+- Desktop behavior
+- System
 
-The UI must distinguish user-level settings from operations requiring elevated privileges.
+The GUI should communicate with appropriate system services or narrowly scoped helper components. It should not directly rewrite arbitrary system configuration files.
 
-### 5. Theme engine
+Advanced configuration can remain available separately for users who want more control.
+
+## 4. Theme engine
 
 The theme engine should be independent of the shell.
 
-Intended responsibilities:
+Its responsibilities include:
 
-- Read wallpaper and theme preferences.
-- Generate or load a color palette.
-- Support dark/light mode, contrast choices, and manual accent overrides.
-- Render theme files for supported applications.
-- Apply changes through supported reload mechanisms.
+- Generating palettes from wallpapers.
+- Supporting dark and light modes.
+- Supporting user-selected accent colors.
+- Allowing generated palettes to be locked.
+- Providing predefined theme personalities.
+- Exporting theme values to supported applications.
 
-Static themes should remain available when automatic palette generation is disabled or unsuitable.
+Potential integration targets include Quickshell, Hyprland, GTK, Qt, Kitty, and notifications.
 
-### 6. Packaging and installation
+Applications that cannot update their appearance dynamically may require a restart.
 
-Debian Live Build is the initial ISO-building candidate.
+## 5. Optional hardware integrations
 
-The project will use package lists, filesystem overlays, hooks, and project packages to assemble the live environment. The installer choice (currently Calamares under consideration) must be validated with the selected Debian release and partitioning/boot requirements.
+Hardware integrations must be isolated from the core desktop.
 
-Installed systems and the live session should share the same desktop defaults where appropriate.
+RGB synchronization is an optional experimental feature. It should:
 
-### 7. Optional integrations
+- Be disabled unless the user enables it.
+- Avoid unnecessary hardware probing when disabled.
+- Allow manual device selection.
+- Use a supported backend such as OpenRGB where practical.
+- Fail without affecting the desktop or theme engine.
 
-Experimental integrations, including possible RGB synchronization, must be isolated from core services.
+## 6. System services
 
-They should be opt-in, disabled by default, and unable to prevent the normal desktop or theme engine from working if an optional backend fails.
+Prefer existing system services over custom replacements.
 
-## Design principles
+Initial candidates:
 
-- **Modularity:** Components have clear boundaries and responsibilities.
-- **Stability:** Prefer tested combinations over unnecessary version churn.
-- **Reproducibility:** Build instructions and configuration live in version control.
-- **User control:** Common tasks should not require editing configuration files.
-- **Graceful failure:** Optional features must fail independently.
-- **Upstream respect:** Prefer integrating and packaging upstream projects over maintaining unnecessary forks.
+- NetworkManager for networking.
+- PipeWire and WirePlumber for audio.
+- systemd for service management.
+- A suitable display and session management stack.
 
-## Open decisions
+## 7. Installer and image
 
-- Exact Debian release and package source policy.
-- Hyprland and Quickshell packaging/version strategy.
-- Display manager and session integration.
-- Installer support and configuration.
-- Privilege boundary for system settings.
-- Update and rollback strategy.
+The planned image build uses Debian Live Build.
+
+Calamares is the proposed graphical installer, subject to compatibility testing with the chosen base and image configuration.
+
+## 8. Architectural rule
+
+Keep the core system small enough to understand and maintain. New components should have a clear responsibility, documented interfaces, and a way to test them independently.

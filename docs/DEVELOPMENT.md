@@ -1,57 +1,67 @@
 # Development Guide
 
-CR4FTED OS is developed and tested in virtual machines first. Do not use a primary workstation as the test target for experimental system changes.
+## Development philosophy
 
-## Suggested workflow
+CR4FTED OS is developed and tested in virtual machines first.
 
-1. Make changes on a dedicated Git branch.
-2. Build the ISO in a development environment.
-3. Boot the ISO in a disposable test VM.
-4. Test the live session.
-5. Install to a fresh virtual disk.
-6. Reboot and test the installed system.
-7. Record failures and fixes before merging changes.
+The host operating system should remain stable and separate from experimental distro changes. Do not use the main desktop as the test environment for unfinished system components.
 
-Keep a known-good VM snapshot so experiments can be discarded safely.
+## Virtual machine workflow
 
-## QEMU/KVM
+Use QEMU/KVM with virt-manager.
 
-The existing development setup uses QEMU/KVM and libvirt with virt-manager.
+Recommended workflow:
 
-A practical starting VM profile:
+1. Maintain a clean base development VM.
+2. Clone it before starting a significant experiment.
+3. Take snapshots before risky system changes.
+4. Build the ISO in a dedicated build environment.
+5. Boot the ISO in a separate test VM.
+6. Test installation to a virtual disk.
+7. Verify the installed system after reboot.
+8. Record issues and reproduce them before fixing.
 
-- 4–6 virtual CPUs.
-- 8 GB RAM where available.
-- 60–100 GB virtual disk for a build VM.
-- UEFI firmware for testing modern boot paths.
-- VirtIO disk and network devices.
-- NAT networking unless a test requires otherwise.
+Use UEFI firmware when testing the intended UEFI installation path.
 
-These are starting values, not hard requirements. Adjust them to available host resources.
+## Development stages
 
-## Separate build and test environments
+Keep work separated into small milestones:
 
-Where practical, use separate VMs:
+- Build system
+- Base operating system
+- Desktop session
+- Shell components
+- Settings application
+- Theme engine
+- Installer
+- Release testing
 
-- **Build VM:** contains ISO-building tools and a working copy of this repository.
-- **Test VM:** boots generated ISOs and installs to disposable virtual disks.
+Avoid introducing several untested subsystems at once.
 
-Snapshots or linked clones make it easier to return to a clean state between tests.
+## Testing expectations
 
-## Hardware limitations
+Before a feature is considered complete:
 
-A virtual machine is excellent for validating boot, installer behavior, package integration, and basic desktop functionality. It does not perfectly reproduce a physical GPU, monitor, Wi-Fi adapter, RGB controller, or other hardware.
+- It should work in a clean test VM.
+- It should handle missing dependencies gracefully.
+- It should not break unrelated desktop components.
+- Its configuration and behavior should be documented.
+- Its failure and recovery behavior should be understood.
 
-Record which tests were performed in a VM and which were performed on physical hardware.
+## Git workflow
 
-## Git practices
+Use descriptive commits that explain one logical change.
 
-- Commit focused, understandable changes.
-- Use branches for larger experiments.
-- Keep generated ISO files and build artifacts out of Git.
-- Never commit passwords, private keys, tokens, personal data, or machine-specific secrets.
-- Document major architectural decisions.
+Examples:
 
-## Current status
+- `docs: add initial architecture`
+- `build: add minimal live image configuration`
+- `desktop: add initial Hyprland session`
 
-The exact build commands and package requirements will be added after the Debian Live Build environment is established and validated.
+Keep experimental work on separate branches when it could destabilize the main development branch.
+
+## Current priority
+
+The first technical goal is a minimal bootable ISO. Do not begin by implementing the complete shell or settings application.
+
+A reliable foundation makes the later desktop work much easier to test.

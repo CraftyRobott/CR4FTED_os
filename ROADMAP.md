@@ -1,73 +1,78 @@
 # CR4FTED OS Roadmap
 
-This roadmap describes the intended order of development. Milestones are goals, not claims that the work is complete.
+This roadmap describes the intended development sequence. Features may change as prototypes reveal technical constraints.
 
-## 1. Foundation
+## Phase 1 — Foundation
 
-- [ ] Confirm the initial Debian Stable release and repository strategy.
-- [ ] Set up a reproducible Debian Live Build environment.
-- [ ] Establish package lists, filesystem overlays, and build scripts.
-- [ ] Produce a minimal bootable live ISO.
-- [ ] Boot the ISO in QEMU/KVM and document the test process.
+- [ ] Confirm base distribution and release strategy.
+- [ ] Establish a reproducible VM development environment.
+- [ ] Create the initial Debian Live Build configuration.
+- [ ] Produce a bootable prototype ISO.
+- [ ] Boot successfully into a basic graphical session.
 
-**Milestone:** A repeatable live ISO that boots to a basic usable system.
+**Milestone:** A minimal CR4FTED OS ISO that boots reliably in a VM.
 
-## 2. Installable base system
+## Phase 2 — Functional desktop
 
-- [ ] Validate the installer choice and integration.
-- [ ] Install the live system to a virtual disk.
-- [ ] Verify booting the installed system.
-- [ ] Configure users, networking, audio, and essential utilities.
-- [ ] Add basic recovery and troubleshooting documentation.
+- [ ] Configure Hyprland.
+- [ ] Integrate Quickshell.
+- [ ] Configure SDDM.
+- [ ] Set up PipeWire audio.
+- [ ] Set up NetworkManager.
+- [ ] Include essential utilities and applications.
+- [ ] Verify display, keyboard, mouse, and multi-monitor behavior.
 
-**Milestone:** A usable base installation in a VM.
+**Milestone:** A usable desktop with working everyday functionality.
 
-## 3. Desktop foundation
+## Phase 3 — CR4FTED desktop experience
 
-- [ ] Integrate Hyprland and required Wayland components.
-- [ ] Configure login/session startup.
-- [ ] Integrate audio, networking, Bluetooth, and display handling.
-- [ ] Establish default applications and sensible system defaults.
-- [ ] Verify the desktop on fresh VM installs.
+- [ ] Build the panel and system tray.
+- [ ] Build an application launcher.
+- [ ] Add notifications.
+- [ ] Add a control center.
+- [ ] Add lock screen and session controls.
+- [ ] Establish consistent desktop behavior and shortcuts.
 
-**Milestone:** A functional desktop with no custom shell features required yet.
+**Milestone:** A cohesive desktop rather than a collection of separate applications.
 
-## 4. CR4FTED desktop experience
+## Phase 4 — Graphical settings
 
-- [ ] Develop the Quickshell-based desktop shell.
-- [ ] Implement core components such as panel, launcher, notifications, and control center.
-- [ ] Build the graphical settings application.
-- [ ] Define stable interfaces between the UI and system services.
-- [ ] Add keyboard shortcuts and accessibility-minded defaults.
+- [ ] Appearance and themes.
+- [ ] Display configuration.
+- [ ] Audio devices and volume.
+- [ ] Network configuration.
+- [ ] Keyboard, mouse, and shortcuts.
+- [ ] Desktop behavior.
+- [ ] System information and maintenance.
 
-**Milestone:** A cohesive desktop that can be configured graphically.
+**Milestone:** Everyday configuration can be performed without manually editing config files.
 
-## 5. Appearance and personalization
+## Phase 5 — Visual identity
 
-- [ ] Establish the visual design system and branding.
+- [ ] Finalize branding and logo.
+- [ ] Create wallpapers and visual assets.
 - [ ] Develop the adaptive theme engine.
-- [ ] Add wallpaper and palette controls.
-- [ ] Support static themes and manual accent overrides.
-- [ ] Integrate supported application theme outputs.
+- [ ] Integrate themes with supported desktop applications.
+- [ ] Style the login screen, installer, and boot experience.
 
-**Milestone:** Consistent, user-controllable appearance across supported components.
+**Milestone:** A recognizable and consistent CR4FTED OS identity.
 
-## 6. Packaging and maintenance
+## Phase 6 — Installation and release
 
-- [ ] Package CR4FTED components cleanly.
-- [ ] Establish versioning and release practices.
-- [ ] Set up an APT repository if needed.
-- [ ] Add automated build and smoke tests.
-- [ ] Document upgrades, rollback, and support expectations.
+- [ ] Integrate and configure the installer.
+- [ ] Test installation to virtual disks.
+- [ ] Test upgrades and recovery paths.
+- [ ] Document hardware compatibility.
+- [ ] Establish update and package maintenance procedures.
+- [ ] Publish an initial alpha release.
 
-**Milestone:** Repeatable builds and a maintainable update path.
+**Milestone:** An installable alpha suitable for broader testing.
 
-## 7. Optional experiments
+## Later / experimental features
 
-These features must not be required for normal desktop operation.
+- Optional RGB synchronization.
+- Additional desktop integrations.
+- More theme personalities and customization.
+- Hardware-specific optimizations.
 
-- [ ] Explore optional RGB synchronization as a separate experimental integration.
-- [ ] Investigate additional hardware integrations.
-- [ ] Evaluate other optional desktop extensions.
-
-**Principle:** Experimental integrations must be disabled by default and must not break core desktop functionality when unavailable or failing.
+Experimental features must not compromise the reliability of the core system.
