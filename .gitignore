@@ -1,0 +1,31 @@
+# ISO and disk images
+*.iso
+*.img
+*.qcow2
+*.raw
+
+# Build output
+/build/chroot/
+/build/staging/
+/build/cache/
+/build/binary/
+/live-build/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editor and local environment
+.idea/
+.vscode/
+.DS_Store
+.env
+.env.*
